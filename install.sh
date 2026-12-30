@@ -31,13 +31,50 @@ else
   mkdir -p "$HOME/Downloads"
   dir=$(mktemp -d "$HOME/Downloads/AI-Remote-$version.XXXXXXXX")
 fi
+https() {
+  curl --proto '=https' --proto-redir '=https' -fLsS --connect-timeout 15 "$@"
+}
+# Some connections stall on the release redirect. Retry the same GitHub
+# asset in small ranges, still requiring the original pinned checksum.
+fetch_ranges() {
+  local api="https://api.github.com/repos/$repo/releases" meta="$dir/release.json"
+  local i id size start end pid part failed=0
+  local pids=() parts=()
+  https --max-time 30 "$api/tags/v$version" -o "$meta" || return 1
+  for ((i=0; i<32; i++)); do
+    [[ "$(plutil -extract "assets.$i.name" raw "$meta" 2>/dev/null)" == "$package" ]] && break
+  done
+  (( i < 32 )) || return 1
+  id=$(plutil -extract "assets.$i.id" raw "$meta") || return 1
+  size=$(plutil -extract "assets.$i.size" raw "$meta") || return 1
+  [[ $id =~ ^[0-9]+$ && $size =~ ^[1-9][0-9]{0,6}$ ]] || return 1
+  ((size <= 3000000)) || return 1
+  for ((start=0; start<size; start+=300000)); do
+    end=$((start+299999))
+    if (( end >= size )); then end=$((size-1)); fi
+    part="$dir/range-$start"
+    parts+=("$part")
+    https -H 'Accept: application/octet-stream' --max-time 90 --retry 1 \
+      --range "$start-$end" "$api/assets/$id" -o "$part" &
+    pids+=("$!")
+  done
+  for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+  ((failed == 0)) || return 1
+  cat "${parts[@]}" > "$dir/$package.part" || return 1
+  rm -f "$meta" "${parts[@]}"
+}
 fetch() {
-  local name="$1" url="$2" expected="$3"
+  local name="$1" url="$2" expected="$3" file="$1"
   if [[ $mode != verify ]]; then
-    curl --proto '=https' --proto-redir '=https' -fLsS --retry 2 --max-time 180 "$url" -o "$dir/$name.part"
-    mv "$dir/$name.part" "$dir/$name"
+    file="$name.part"
+    if ! https --speed-limit 512 --speed-time 25 --max-time 150 "$url" -o "$dir/$file"; then
+      [[ $name == "$package" ]] || die "驱动下载失败，已停止。"
+      echo "正在从同一 GitHub 发布页分段重试…"
+      fetch_ranges || die "无法完成下载，已停止安装。"
+    fi
   fi
-  (cd "$dir" && echo "$expected  $name" | shasum -a 256 -c -) || die "校验失败，已停止安装。"
+  (cd "$dir" && echo "$expected  $file" | shasum -a 256 -c -) || die "校验失败，已停止安装。"
+  if [[ $mode != verify ]]; then mv "$dir/$file" "$dir/$name"; fi
 }
 fetch "$package" "https://github.com/$repo/releases/download/v$version/$package" "$hash"
 if [[ $mic == yes ]]; then

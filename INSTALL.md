@@ -11,8 +11,8 @@
 助手请按以下步骤操作。
 
 1. 在目标机器运行 `uname -s`、`sysctl -n hw.optional.arm64` 和 `sw_vers -productVersion`。依次要求 Darwin、1 和至少 14.2。不满足时停止并说明原因。如果助手无法操作目标 Mac，请提供下方手动下载链接。
-2. 从 [这个项目的 v0.1.12 标签](https://github.com/yhwphp/AI-Remote/tree/v0.1.12) 获取同一版的 `install.sh` 和 `SHA256SUMS`，先检查脚本和下载来源。使用新目录，避免覆盖用户文件。不要直接把远程脚本交给 shell。
-3. 告知用户应用为本地签名测试版，安装包未签名，未经 Apple 公证。默认运行 `bash install.sh`。只使用本机普通话时运行 `bash install.sh --local`。仅下载并校验时加 `--download-only`。脚本仅使用 Mac 系统工具，失败时停止。
+2. 从 [这个项目的主分支](https://github.com/yhwphp/AI-Remote/tree/main) 获取同一提交中的 `install.sh` 和 `SHA256SUMS`，先检查脚本和下载来源。使用新目录，避免覆盖用户文件。不要直接把远程脚本交给 shell。
+3. 告知用户应用为本地签名测试版，安装包未签名，未经 Apple 公证。默认运行 `bash install.sh`。只使用本机普通话时运行 `bash install.sh --local`。仅下载并校验时加 `--download-only`。脚本仅使用 Mac 系统工具。若 GitHub 直接下载中断，脚本会从同一版本的 GitHub API 分段重试，仍以仓库内的校验清单为准。校验失败时停止。
 4. 脚本会在「下载」中新建目录并校验应用包。若需新装虚拟麦克风，还会从厂商下载 BlackHole 2ch 0.7.1，校验 SHA-256 和厂商签名，在访达选中它。系统安装器打开后由用户完成确认。应用安装结束后，如本次有下载驱动，请再打开同目录的驱动包由用户安装。不要自动重启、代输密码、改动默认音频设备或关闭安全设置。系统拒绝安装时停止。
 5. 检查「应用程序」里的 AI Remote 版本。先在「连接与测试」试手势，不向真实对话发送消息。仅打开安装器时不能宣称安装完成。
 
