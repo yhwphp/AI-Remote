@@ -1,6 +1,6 @@
 # 安装 AI Remote
 
-**当前仅支持 Apple 芯片的 Mac，最低 macOS 14.2。Windows 版即将发布，敬请期待。** 开发机实际验证了 macOS Sonoma 14.2 与 G9N9N 固件 26.7。更高版本的蓝牙按键行为有待验证。Intel Mac、iPhone 和 iPad 均不支持。
+**目前仅支持搭载 Apple M 系列芯片的 Mac，系统需为 macOS 14.2 或更高版本。Windows 版即将发布，敬请期待。** 开发机实际验证了 macOS Sonoma 14.2 与 G9N9N 固件 26.7。更高版本的蓝牙按键行为有待验证。Intel Mac、iPhone 和 iPad 均不支持。
 
 ## 交给 AI 助手
 
