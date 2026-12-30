@@ -1,5 +1,7 @@
 # AI Remote
 
+![一只平价遥控器，开口就让 AI 干活。AI Remote 把遥控器的语音送到 Mac，转成文字后按键发送。](docs/overview.svg)
+
 把 Google TV 的 G9N9N 遥控器变成 Mac 上的语音输入和按键控制器。长按方向键聚焦输入框，按住语音键说话，松开核对文字。双击换行，单击发送。
 
 **目前仅支持 Mac。Windows 版即将发布，敬请期待。**

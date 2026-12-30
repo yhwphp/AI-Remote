@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="510" viewBox="0 0 1280 510" role="img" aria-labelledby="title desc">
+  <title id="title">一只平价遥控器，开口就让 AI 干活</title>
+  <desc id="desc">Google TV 遥控器的语音通过 AI Remote 传到 Mac，借助输入法转成文字，核对后按键发送。</desc>
+  <defs>
+    <linearGradient id="sky" x2=".9" y2="1">
+      <stop stop-color="#080e23"/><stop offset=".46" stop-color="#0e1940"/><stop offset="1" stop-color="#070e26"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#254fff" stop-opacity=".73"/><stop offset=".55" stop-color="#2246dd" stop-opacity=".24"/><stop offset="1" stop-color="#112991" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mist">
+      <stop stop-color="#42d7ff" stop-opacity=".45"/><stop offset="1" stop-color="#187afa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aqua" x1="0" x2="1" y2=".3">
+      <stop stop-color="#64fff0"/><stop offset="1" stop-color="#6abaff"/>
+    </linearGradient>
+    <linearGradient id="shell" x1=".06" y1=".4" x2="1" y2=".5">
+      <stop stop-color="#dfedff"/><stop offset=".13" stop-color="#fff"/><stop offset=".66" stop-color="#f3f6fe"/><stop offset=".94" stop-color="#cedbf4"/><stop offset="1" stop-color="#a8bada"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2=".4" y2="1">
+      <stop stop-color="#becbe2"/><stop offset=".35" stop-color="#e7edf9"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1=".75" y1="0" x2=".14" y2="1">
+      <stop stop-color="#3ae1f7"/><stop offset=".48" stop-color="#2871ff"/><stop offset="1" stop-color="#1837c1"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".45" y1="0" x2=".74" y2="1">
+      <stop stop-color="#142151"/><stop offset=".5" stop-color="#2048bc"/><stop offset="1" stop-color="#4188ff"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="1" y2="0">
+      <stop stop-color="#98a9c6"/><stop offset=".045" stop-color="#f1f6ff"/><stop offset=".34" stop-color="#a6b9d8"/><stop offset=".75" stop-color="#eeeefb"/><stop offset="1" stop-color="#7887ac"/>
+    </linearGradient>
+    <linearGradient id="pulse" x2="1" y2="0">
+      <stop stop-color="#1a85ff"/><stop offset=".33" stop-color="#64fff9"/><stop offset=".73" stop-color="#4ac2ff"/><stop offset="1" stop-color="#769aff"/>
+    </linearGradient>
+    <filter id="light" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="shadow" x="-60%" y="-60%" width="220%" height="240%">
+      <feDropShadow dx="0" dy="15" stdDeviation="14" flood-color="#00051c" flood-opacity=".58"/>
+    </filter>
+    <filter id="button" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#364776" flood-opacity=".35"/>
+    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle r="1" cx="12" cy="12" fill="#a5dcff" opacity=".12"/></pattern>
+    <clipPath id="screen"><rect width="364" height="222" rx="11"/></clipPath>
+    <path id="wave" d="M212 0h32 M255 -5V5 M267 -9V9 M279 -18V18 M291 -9V9 M303 -24V24 M315 -42V42 M327 -29V29 M339 -12V12 M351 -20V20 M363 -45V45 M375 -67V67 M387 -41V41 M399 -18V18 M411 -29V29 M423 -51V51 M435 -34V34 M447 -16V16 M459 -7V7 M471 -21V21 M483 -14V14 M495 -7V7 M507 0H544" stroke="url(#pulse)" stroke-linecap="round" stroke-width="6"/>
+    <path id="beam" d="M659 279H774m-18 -17 18 17-18 17" stroke="#70eaff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="spark" d="M0 -40C5 -13 13 -5 40 0 13 5 5 13 0 40 -5 13 -13 5 -40 0 -13 -5 -5 -13 0 -40"/>
+  </defs>
+
+  <rect width="1280" height="510" rx="32" fill="url(#sky)"/>
+  <ellipse cx="620" cy="288" rx="630" ry="216" fill="url(#bloom)"/>
+  <ellipse cx="180" cy="292" rx="210" ry="202" fill="url(#mist)" opacity=".68"/>
+  <rect width="1280" height="510" rx="32" fill="url(#dots)"/>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="640" y="94" font-weight="700" font-size="62" fill="#fff">一只平价遥控器，<tspan fill="url(#aqua)">开口就让 AI 干活</tspan></text>
+  </g>
+
+  <!-- Audio starts at the remote's microphone key. -->
+  <g transform="translate(0 279)">
+    <use href="#wave" filter="url(#light)"/><use href="#wave"/>
+  </g>
+  <g transform="translate(161 301) rotate(16)" filter="url(#shadow)">
+    <rect x="-57" y="-166" width="112" height="342" rx="56" fill="#879aba"/>
+    <rect x="-54" y="-171" width="111" height="342" rx="55" fill="url(#shell)" stroke="#effaff" stroke-width="1.8"/>
+    <circle cy="-116" r="46" fill="url(#ring)" stroke="#f5f9ff" stroke-width="1.5"/>
+    <g fill="white" filter="url(#button)">
+      <circle cy="-116" r="24"/>
+      <circle cx="-22" cy="-39" r="17"/><circle cx="-22" cy="5" r="17"/><circle cx="22" cy="5" r="17"/>
+      <circle cx="-22" cy="49" r="17"/><circle cx="22" cy="49" r="17"/>
+      <circle cx="-22" cy="93" r="17"/><circle cx="22" cy="93" r="17"/>
+    </g>
+    <g stroke="#3e4b6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M-4 -150l4 -3 4 3M-4 -82l4 3 4 -3M34 -120l3 4-3 4M-34 -120l-3 4 3 4" opacity=".75"/>
+      <path d="M-25 -45l-4 4 4 4M-29 -41h8a5 5 0 0 1 0 10h-3"/>
+      <path d="M-30 4l8-7 8 7M-28 3v9h5V7h3v5h4V3"/>
+      <path d="M14 3v5h3l5 4V1l-5 2zM25 3l5 5m0-5-5 5"/>
+      <path d="M-25 43v12l10-6z" fill="#3e4b6b"/>
+      <rect x="15" y="43" width="14" height="12" rx="1"/><path d="M16 47h12m-8-3v2m4-2v2"/>
+      <path d="M-22 85v7m-4-4a7 7 0 1 0 8 0M24 87h-9v13h9m-3-7h9m-3-3 3 3-3 3"/>
+    </g>
+    <g transform="translate(22 -39)">
+      <circle r="33" fill="#188eff" filter="url(#light)" opacity=".64"/>
+      <circle r="27" stroke="#52dfff" opacity=".68" fill="none" stroke-width="1.6"/>
+      <circle r="20" fill="#2357fa" stroke="#dcfbff" stroke-width="2"/>
+      <rect x="-4" y="-11" width="8" height="14" rx="4" fill="#fff"/>
+      <path d="M-8 -2v1a8 8 0 0 0 16 0v-1M0 7v4m-4 0h8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path d="M-10 133v4m5-9v13m5-17v21m5-15v11m5-8v4" stroke="#5d709c" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+
+  <use href="#beam" filter="url(#light)"/><use href="#beam"/>
+  <!-- Native app mark, matched to Design/Icon.swift. -->
+  <g transform="translate(594 279)">
+    <rect x="-76" y="-76" width="152" height="152" rx="35" fill="url(#blue)" stroke="#90e4ff" stroke-width="1.6" filter="url(#shadow)"/>
+    <g transform="rotate(19) scale(.18)">
+      <rect x="-161" y="-336" width="322" height="672" rx="161" fill="white"/>
+      <circle cy="-175" r="118" fill="#1f52e6"/><circle cy="-175" r="52" fill="#fff"/>
+      <path d="M-90 101v34m45-65v96M0 29v178m45-122v66m45-46v26" stroke="#1f52e6" stroke-width="30" stroke-linecap="round"/>
+    </g>
+    <text x="0" y="126" fill="#fff" font-size="40" letter-spacing="-1" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">AI Remote</text>
+  </g>
+
+  <!-- A Mac conversation, with a draft waiting for the user's send command. -->
+  <g transform="translate(818 173)" filter="url(#shadow)">
+    <rect x="-11" y="-11" width="386" height="247" rx="19" fill="#050916" stroke="url(#metal)" stroke-width="3"/>
+    <g clip-path="url(#screen)">
+      <rect width="364" height="222" fill="url(#glass)"/>
+      <circle cx="295" cy="238" r="182" fill="url(#mist)"/>
+      <path d="M-20 91Q104 210 242 73T395 93V259H-20Z" fill="#649aff" opacity=".24"/>
+      <path d="M-14 133Q72 33 206 147T390 71V227H-14Z" fill="#101e7a" opacity=".33"/>
+      <path d="M142 0h80v7q0 6-6 6h-68q-6 0-6-6z" fill="#050916"/>
+      <g fill="#fff">
+        <use href="#spark" transform="translate(175 76) scale(.96)"/>
+        <use href="#spark" transform="translate(210 48) scale(.34)" fill="#71ffef"/>
+      </g>
+      <rect x="15" y="128" width="334" height="70" rx="22" fill="#fff"/>
+      <text x="36" y="175" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="600" font-size="34" fill="#101933">帮我修复 Bug</text>
+      <circle cx="311" cy="163" r="24" fill="#2257ff"/>
+      <path d="M311 174v-22m-9 9 9-9 9 9" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8" fill="none"/>
+    </g>
+    <path d="M-44 231h452v7q-3 11-34 12H-10q-30-1-34-12Z" fill="url(#metal)"/>
+    <path d="M-43 239h450q-7 11-34 11H-10q-27 0-33-11" fill="#1c3057" opacity=".43"/>
+    <path d="M144 231h76l-3 4q-2 2-7 2h-56q-5 0-7-2Z" fill="#7388aa"/>
+  </g>
+</svg>
