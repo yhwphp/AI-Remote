@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Remote · 在工作 Mac 上开始使用</title>
+<style>
+body{color:#152542;background:#f4f6fc;font:16px/1.72 -apple-system,BlinkMacSystemFont,sans-serif;margin:0}
+main{max-width:790px;margin:auto;padding:44px 24px 64px}header,section{background:white;border-radius:22px;padding:24px 34px;margin-bottom:18px}
+header{background:linear-gradient(130deg,#dae6ff,#d8f5f0)}b{color:#214bbb}h1,h2{line-height:1.35;margin:8px 0 14px}h1{font-size:31px}h2{font-size:21px}p{margin:8px 0}small{color:#536585}img{max-width:100%;margin:12px auto 0;border:1px solid #d9dfed;border-radius:14px;display:block}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e4e9f1;padding:8px}td:first-child{font-weight:600}li{margin:8px 0}summary{cursor:pointer;color:#1847bf}aside{background:#fff4e4;border-radius:12px;padding:12px 15px;font-size:14px}
+</style><main>
+<header><b>AI REMOTE　/　{{VERSION}} 试用版</b><h1>用遥控器给 Codex 交代任务</h1>
+<p>仅支持 Mac · Google G9N9N · M 系列芯片 · macOS {{MIN_OS}} 或更高版本。已实测 14.2，其他版本的按键表现可能不同。Windows 版即将发布，敬请期待。</p>
+<small>首次安装默认包含 BlackHole 2ch。只用本机普通话时可在安装器的「自定义」中取消该组件。</small></header>
+<section><h2>01　安装 AI Remote 和虚拟麦克风</h2>
+<p>退出旧版，双击 <b>AI-Remote-{{VERSION}}-AppleSilicon.pkg</b>。程序装入「应用程序」。已安装 BlackHole 2ch 时会跳过驱动。首次装驱动后请保存工作，安排重启 Mac。请勿在会议中安装或重启。</p>
+<p>升级后如果权限没有打勾，在「系统设置 → 隐私与安全性」里分别检查「辅助功能」和「输入监控」。如有旧条目，移除后从「应用程序」重新添加 AI Remote，再退出重开。</p>
+<aside>此为本地签名测试版，尚未经过 Apple 公证。如果工作电脑限制安装或提示无法验证，请先停下，联系管理员确认。不要关闭任何安全设置。</aside></section>
+<section><h2>02　配对和授权</h2><ol>
+<li>在「连接与测试」点「打开蓝牙」。同时长按遥控器的返回键和主页键，等灯闪动，在系统蓝牙页面连接 Chromecast Remote。遥控器如果正在控制电视，重新配对可能会中断它与电视的连接。</li>
+<li>首次打开会尝试自动连接，请确认蓝牙授权。已暂停时可点「开始连接」。语音连接成功后会记住该遥控器，下次自动重连。若遥控器已休眠，按键唤醒即可。暂停连接后会停止重连。</li>
+<li>点「设置权限」。允许输入监控、辅助功能和语音识别。如果系统要求退出，请完全退出后重开。在连接页确认状态。权限名称以系统显示为准。</li>
+<li>按一个方向键看页面是否显示收到按键。点测试框，按住语音键一秒再说话，松开后看是否出字。请用普通测试句，避免输入敏感信息。</li>
+</ol><img alt="连接与测试界面" src="data:image/png;base64,PREVIEW0"></section>
+<section><h2>03　在 Codex 里使用独立键位</h2><p>下表适用于标准按键且能辨认具体键位的设备。新装默认手势见第 05 节。点「打开 Codex」（本机的应用名称可能显示为 ChatGPT），进入会话，<b>先点一下输入框</b>。按住语音键说话，松手等文字出现。检查内容后，再单击确认发送。请勿在审批弹窗中误按确认。</p>
+<table><tr><td>方向上 / 下</td><td>上一条 / 下一条侧边栏项目，长按滚动</td></tr>
+<tr><td>音量 + / −</td><td>向上 / 向下滚动。鼠标指针请先放在回复正文上</td></tr>
+<tr><td>方向左 / 右</td><td>撤销 / 恢复，双击全选 / 粘贴</td></tr>
+<tr><td>确认</td><td>单击回车，快速双击换行。两下间隔超过约 0.29 秒可能分别执行回车</td></tr>
+<tr><td>返回</td><td>删一个字，长按连续删除</td></tr>
+<tr><td>主页 / YouTube</td><td>打开 Codex。Codex 在前台时双击主页新建会话</td></tr>
+<tr><td>Netflix / 信号源</td><td>开关侧边栏 / 新建会话</td></tr></table>
+<p>以上按键按当前 Mac 上的 Codex 菜单设计。若工作 Mac 的快捷键不同，点「按键方案」选择按键和单击、双击或长按，再选「自定义…」，直接按下键盘组合键。每套方案独立保存。默认只向 Codex 发送按键和文字，切换其他场景时如有需要再关闭此限制。</p>
+<details><summary>查看按键设置示例</summary><img alt="按键设置界面" src="data:image/png;base64,PREVIEW1"></details></section>
+<section><h2>04　微信输入法与耳机同时使用</h2>
+<ol><li>在「语音与权限」中选择 <b>微信输入法</b>，确认显示 BlackHole 2ch 已就绪。新安装虚拟麦克风但未重启时，系统可能还没有列出它。</li>
+<li>只在微信输入法的「语音输入」里选 <b>BlackHole 2ch</b>，把「按住说话」设成 <b>Fn</b>。Mac 的默认输入、输出和会议软件继续使用耳机。不要把系统声音、会议或其他程序的输出送到 BlackHole。</li>
+<li>切换到微信输入法，点击 AI Remote 测试框，按住遥控器语音键，看到语音条后说一句。松开后核对文字。若只显示「收到声音」，说明遥控器有信号，还需检查微信是否选对麦克风。</li></ol>
+<p>BlackHole 是共享虚拟声卡，其他使用同一设备的音频程序也可能收发这条通路的声音。微信语音识别由输入法处理。使用「本机普通话」可直接在本机识别。</p>
+<img alt="微信输入法设置示例" src="data:image/png;base64,PREVIEW2direct"></section>
+<section><h2>05　长按聚焦，双击换行，单击发送</h2>
+<p>首次打开默认启用「语音发送」，自动重连，优先使用已安装的微信输入法。老用户保留已有设置。长按任一普通键约一秒再松开，聚焦会话输入框，按住语音键说话。松开后核对文字，单击普通键，约半秒后发送。双击换行，两次间隔不超过 0.48 秒。在「按键方案」还可以给「短按一次再长按」设置滚动或切换 AI 应用。</p>
+<p>此模式使用与通用按键相同的实时蓝牙日志，各普通键共用动作。漏报可能导致双击被识别为单击。只在聚焦的会话输入框内有文字时发送。连接测试页只展示手势。</p>
+<img alt="语音发送手势" src="data:image/png;base64,PREVIEW1composer">
+<h2>06　管理 Mac 客户端</h2>
+<p>普通键默认对内置客户端生效。点「应用管理」可停用、恢复或添加本机应用。自定义应用依赖可识别的多行输入框，回车发送，Shift + 回车换行。请先在空白草稿测试。语音仍可用于其他应用。此版本不适配网页。</p>
+<p>点击右上角菜单栏图标，选择「Claude Code」。该功能使用本机已登录的命令行客户端，提交后会联网并可能计费。每次独立提问，不接管现有终端会话。</p>
+<img alt="应用管理" src="data:image/png;base64,PREVIEW3">
+<h2>07　普通按键的通用模式</h2>
+<p>若系统隐藏了键值，在「连接与测试 → 按键兼容」里选「通用按键」，点「应用」。可选下次启动时继续使用。点「通用按键 ✓」能切回标准按键。</p>
+<p>在上述应用前台，短按任一普通蓝牙键向下滚，按住约一秒松开向上滚，快速双击聚焦当前会话输入框。AI Remote 在前台只显示识别结果。原有独立键位设置保留。语音键仍按住说话。</p>
+<p>此模式在连接期间读取实时蓝牙日志，不要求安装描述文件。各普通键共用动作，依据收到的成对报告计时。漏报或快速连按可能误判。</p>
+<img alt="通用按键" src="data:image/png;base64,PREVIEW1common"></section>
+<section><h2>遇到问题</h2>
+<p><b>能收音，按键没反应</b>　请检查输入监控和辅助功能。测试页能看到手势时检查目标应用。若一直等待按键，点「恢复普通键」，只断开 Chromecast Remote。长按返回＋主页至灯闪，在蓝牙中连接它，再点「完成重连」。灯长亮时取下一节遥控器电池再装回。两分钟后自动重试。</p>
+<p><b>兼容模式</b>　默认关闭，仅本次有效。连接期间读取实时蓝牙日志中的设备通知和输入报告，不保存、不上传。只处理来源匹配且按下、松开成对的按键。应用不会更改系统日志设置。若数据已隐藏、无有效报告或来源无法核对，可能仍无法恢复。系统蓝牙调试可能暴露其他设备的私密信息。点「兼容已开 → 标准按键 → 应用」可停止读取。</p>
+<p><b>测试框有字，Codex 里没有</b>　确认前台应用是 Codex、光标在输入框中，检查辅助功能授权。识别期间切换应用会取消本次写入。</p>
+<p><b>暂停与退出</b>　关闭窗口后仍可语音和操作普通键，程序坞图标隐藏。点右上角图标，选「显示 AI Remote」可重新打开。也可选择「暂停连接」或「退出 AI Remote」。关窗口会保留菜单栏。在右上角菜单勾选「开机启动」，也可在「语音与权限」勾选「登录后自动启动」。点击菜单中的版本号可复制版本。开启后，下次登录时会在菜单栏启动并恢复上次的连接状态。可在同一位置关闭。退出会释放遥控器和音频通路。删除应用不会卸载独立的 BlackHole 驱动。如需卸载驱动，请确认没有其他应用依赖它，再用厂商的卸载程序。</p>
+<small>本版不保存语音文件。测试文字仅保留在当前测试框中。基础按键和语音需在目标电脑与实际遥控器一起验证。</small></section></main></html>

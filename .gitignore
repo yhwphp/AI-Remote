@@ -1,0 +1,13 @@
+Build/
+Distribution/
+.DS_Store
+
+# Local system diagnostics and signing material
+*.mobileconfig
+*.p12
+*.pfx
+*.key
+*.cer
+*.pem
+*.log
+.env*

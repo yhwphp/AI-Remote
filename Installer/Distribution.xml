@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>AI Remote @VERSION@</title>
+  <welcome file="welcome.html"/>
+  <license file="BlackHole.txt"/>
+  <conclusion file="finish.html"/>
+  <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+  <options customize="allow" require-scripts="true" hostArchitectures="arm64"/>
+  <volume-check>
+    <allowed-os-versions><os-version min="@MINIMUM@"/></allowed-os-versions>
+  </volume-check>
+  <script><![CDATA[
+    function needsMic() {
+      return !system.files.fileExistsAtPath("/Library/Audio/Plug-Ins/HAL/BlackHole2ch.driver/Contents/MacOS/BlackHole");
+    }
+  ]]></script>
+  <choices-outline>
+    <line choice="app"/>
+    <line choice="mic"/>
+  </choices-outline>
+  <choice id="app" title="AI Remote @VERSION@" description="安装到「应用程序」。请先退出旧版。" selected="true" enabled="false">
+    <pkg-ref id="app.airemote.g9n9n.desktop.pkg"/>
+  </choice>
+  <choice id="mic" title="虚拟麦克风（BlackHole 2ch）"
+    description="仅在缺少驱动时默认安装。新装驱动后请安排重启。系统和会议软件继续使用原有音频设备。"
+    start_selected="needsMic()" enabled="needsMic()">
+    <pkg-ref id="audio.existential.BlackHole2ch"/>
+  </choice>
+  <pkg-ref id="app.airemote.g9n9n.desktop.pkg" version="@VERSION@" onConclusion="None">#AIRemote.pkg</pkg-ref>
+  <pkg-ref id="app.airemote.g9n9n.desktop.pkg">
+    <must-close><app id="app.airemote.g9n9n.desktop"/></must-close>
+  </pkg-ref>
+  <pkg-ref id="audio.existential.BlackHole2ch" version="0.7.1" onConclusion="RequireRestart">#BlackHole.pkg</pkg-ref>
+</installer-gui-script>
